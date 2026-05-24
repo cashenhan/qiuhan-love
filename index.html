@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QiuHan - 我们的时光</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hearts-container"></div>
+
+    <div class="top-bar">
+        <div class="logo">QiuHan</div>
+        <div class="anniversary-section">
+            <div class="anniversary-display" id="anniversaryDisplay">
+                <span class="heart-icon">♥</span>
+                <div class="anniversary-info">
+                    <div class="anniversary-title" id="anniversaryTitle">恋爱纪念日</div>
+                    <div class="anniversary-days" id="anniversaryDays">加载中...</div>
+                </div>
+            </div>
+            <button class="settings-btn" id="settingsBtn" title="设置纪念日">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="starfield" id="starfield"></div>
+
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">📷</div>
+            <h2>还没有照片</h2>
+            <p>点击右下角上传按钮，添加你们的回忆</p>
+        </div>
+    </div>
+
+    <div class="floating-actions">
+        <input type="file" id="fileInput" multiple accept="image/*" hidden>
+        <button class="fab upload-fab" id="uploadBtn" title="上传照片">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+        </button>
+        <button class="fab gallery-fab" id="galleryBtn" title="相册管理">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>纪念日设置</h2>
+                <button class="close-btn" id="closeSettings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>纪念日名称</label>
+                    <input type="text" id="anniversaryNameInput" placeholder="例如：恋爱纪念日、结婚纪念日" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label>纪念日期</label>
+                    <input type="date" id="anniversaryDateInput">
+                </div>
+                <div class="form-group">
+                    <label>显示风格</label>
+                    <div class="style-options">
+                        <label class="style-option">
+                            <input type="radio" name="style" value="days" checked>
+                            <span>天数</span>
+                        </label>
+                        <label class="style-option">
+                            <input type="radio" name="style" value="detail">
+                            <span>详细</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSettings">取消</button>
+                <button class="btn btn-primary" id="saveSettings">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div class="modal" id="galleryModal">
+        <div class="modal-content gallery-modal">
+            <div class="modal-header">
+                <h2>相册管理</h2>
+                <button class="close-btn" id="closeGallery">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="clearAllBtn">清空所有</button>
+                <button class="btn btn-primary" id="addMoreBtn">添加照片</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
